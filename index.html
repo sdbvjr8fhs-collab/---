@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="摸魚辦公桌：一款暖色調、全年齡皆可玩的辦公桌便條紙配對小遊戲。"
+    />
+    <title>摸魚辦公桌｜暖心配對小遊戲</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-card" aria-labelledby="game-title">
+        <div class="sun-glow glow-one" aria-hidden="true"></div>
+        <div class="sun-glow glow-two" aria-hidden="true"></div>
+
+        <header class="topbar">
+          <button class="brand" id="home-brand" type="button" aria-label="摸魚辦公桌首頁">
+            <span class="brand-mark" aria-hidden="true">☕</span>
+            <span>摸魚辦公桌</span>
+          </button>
+          <button class="icon-button" id="sound-button" type="button" aria-pressed="false" aria-label="開啟音效">
+            <span aria-hidden="true">♬</span>
+          </button>
+        </header>
+
+        <section class="start-screen" id="start-screen">
+          <div class="start-content">
+            <p class="eyebrow">YOUR TINY BREAK</p>
+            <h1 id="game-title">把雜亂的思緒，<br />收進一張張便條裡。</h1>
+            <p class="intro-copy">
+              趁下一個行程開始前，花一分鐘整理桌面。<br />找到相同的便條紙，替自己留一點喘息空間。
+            </p>
+            <div class="start-actions">
+              <button class="primary-button" id="start-button" type="button">
+                開始整理 <span aria-hidden="true">→</span>
+              </button>
+              <button class="text-button" id="rules-button" type="button">遊戲說明</button>
+            </div>
+            <div class="mini-rules" id="mini-rules" hidden>
+              <span>① 翻開兩張便條</span>
+              <span>② 找到相同圖案</span>
+              <span>③ 在時間內完成整理</span>
+            </div>
+          </div>
+
+          <div class="desk-illustration" aria-hidden="true">
+            <div class="wall-note note-yellow">待辦<br /><span>慢慢來</span></div>
+            <div class="wall-note note-pink">GOOD<br />DAY!</div>
+            <div class="plant">
+              <span class="leaf leaf-left"></span><span class="leaf leaf-right"></span><span class="leaf leaf-top"></span>
+              <span class="plant-pot"></span>
+            </div>
+            <div class="lamp"><span class="lamp-light"></span><span class="lamp-arm"></span><span class="lamp-base"></span></div>
+            <div class="coffee"><span class="steam steam-one"></span><span class="steam steam-two"></span><span class="coffee-handle"></span></div>
+            <div class="laptop"><span class="laptop-screen">☀</span><span class="laptop-base"></span></div>
+            <div class="pen"></div>
+          </div>
+        </section>
+
+        <section class="play-screen" id="play-screen" hidden aria-label="遊戲區">
+          <div class="game-heading">
+            <div>
+              <p class="eyebrow">DESK RESET · ROUND <span id="round-number">01</span></p>
+              <h2>整理一下桌面吧</h2>
+            </div>
+            <button class="pause-button" id="pause-button" type="button" aria-label="暫停遊戲">
+              <span aria-hidden="true">Ⅱ</span> 暫停
+            </button>
+          </div>
+
+          <section class="scoreboard" aria-label="遊戲資訊">
+            <div class="stat-card timer-card">
+              <span class="stat-label">下一個行程開始前</span>
+              <output class="time-value" id="time-value">01:00</output>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">放鬆值</span>
+              <output class="score-value" id="score-value">000</output>
+            </div>
+            <div class="stat-card progress-card">
+              <span class="stat-label">桌面整潔度</span>
+              <div class="progress-row"><div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div><output id="progress-value">0%</output></div>
+            </div>
+          </section>
+
+          <p class="game-instruction" id="game-instruction" aria-live="polite">找出相同的便條紙配成一對。</p>
+
+          <div class="desk-game-area">
+            <div class="paper-stack stack-one" aria-hidden="true"></div>
+            <div class="paper-stack stack-two" aria-hidden="true"></div>
+            <div class="paperclip clip-one" aria-hidden="true">⌇</div>
+            <div class="board" id="game-board" aria-label="便條紙配對盤"></div>
+          </div>
+
+          <div class="game-actions">
+            <button class="secondary-button" id="restart-button" type="button"><span aria-hidden="true">↻</span> 重新整理</button>
+            <button class="hint-button" id="hint-button" type="button"><span aria-hidden="true">✦</span> 小提示 <span class="hint-count" id="hint-count">× 3</span></button>
+          </div>
+        </section>
+
+        <footer class="footer-note">今天也辛苦了，喝口水再繼續吧。</footer>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <section class="modal" id="game-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-icon" id="modal-icon" aria-hidden="true">✦</div>
+        <p class="eyebrow" id="modal-eyebrow">DESK RESET COMPLETE</p>
+        <h2 id="modal-title">桌面看起來舒服多了！</h2>
+        <p class="modal-copy" id="modal-copy">你替自己收拾出了一點安靜的空間。</p>
+        <div class="result-grid" id="result-grid">
+          <div><span>本回放鬆值</span><strong id="final-score">000</strong></div>
+          <div><span>剩餘時間加成</span><strong id="time-bonus">+ 000</strong></div>
+        </div>
+        <p class="best-score" id="best-score">今日最佳：0</p>
+        <div class="modal-actions">
+          <button class="primary-button" id="next-button" type="button">再整理一次 <span aria-hidden="true">→</span></button>
+          <button class="text-button" id="home-button" type="button">回到首頁</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
