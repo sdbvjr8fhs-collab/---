@@ -37,19 +37,20 @@
             <p class="eyebrow">YOUR TINY BREAK</p>
             <h1 id="game-title">把雜亂的思緒，<br />收進一張張便條裡。</h1>
             <p class="intro-copy">
-              趁下一個行程開始前，花一分鐘整理桌面。<br />找到相同的便條紙，替自己留一點喘息空間。
+              這是一個 60 秒的翻牌配對遊戲：每次翻開兩張便條紙，找出相同圖案即可完成一組。<br />配完全部 8 組前，別忘了善用 3 次小提示。
             </p>
             <div class="start-actions">
               <button class="primary-button" id="start-button" type="button">
-                開始整理 <span aria-hidden="true">→</span>
+                開始遊戲（60 秒） <span aria-hidden="true">→</span>
               </button>
-              <button class="text-button" id="rules-button" type="button">遊戲說明</button>
+              <button class="text-button" id="rules-button" type="button" aria-expanded="true" aria-controls="mini-rules">收起玩法</button>
             </div>
-            <div class="mini-rules" id="mini-rules" hidden>
-              <span>① 翻開兩張便條</span>
-              <span>② 找到相同圖案</span>
-              <span>③ 在時間內完成整理</span>
+            <div class="mini-rules" id="mini-rules">
+              <div class="rule-step"><b>1</b><span><strong>點兩張</strong>便條紙翻面</span></div>
+              <div class="rule-step"><b>2</b><span><strong>圖案相同</strong>就配對成功</span></div>
+              <div class="rule-step"><b>3</b><span><strong>60 秒內</strong>完成 8 組配對</span></div>
             </div>
+            <p class="touch-note"><span aria-hidden="true">☝</span> 手機上直接輕點便條紙；配對失敗會自動翻回。</p>
           </div>
 
           <div class="desk-illustration" aria-hidden="true">
@@ -92,13 +93,13 @@
             </div>
           </section>
 
-          <p class="game-instruction" id="game-instruction" aria-live="polite">找出相同的便條紙配成一對。</p>
+          <p class="game-instruction" id="game-instruction" aria-live="polite" role="status" tabindex="-1">輕點任兩張便條紙；相同圖案即可配對。</p>
 
           <div class="desk-game-area">
             <div class="paper-stack stack-one" aria-hidden="true"></div>
             <div class="paper-stack stack-two" aria-hidden="true"></div>
             <div class="paperclip clip-one" aria-hidden="true">⌇</div>
-            <div class="board" id="game-board" aria-label="便條紙配對盤"></div>
+            <div class="board" id="game-board" aria-label="便條紙配對盤" aria-describedby="game-instruction" aria-busy="false"></div>
           </div>
 
           <div class="game-actions">
